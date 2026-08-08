@@ -54,6 +54,7 @@ Zusätzlich stellt das Plugin die Darstellung von Listen im Editor-CSS wieder he
 
 
 ## Lizenz
+
 Dieses Projekt ist unter der MIT-Lizenz lizenziert - siehe [LICENSE](LICENSE) Datei für Details.  
 **Frei zu verwenden, zu modifizieren und zu verteilen** – unter Beibehaltung des Copyright-Hinweises.
 
