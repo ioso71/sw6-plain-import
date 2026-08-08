@@ -1,0 +1,40 @@
+{
+    "name": "mwendelken/plain-import",
+    "version": "1.1.2",
+    "description": "Plain Import - Einfacher Datenimport für Shopware 6",
+    "type": "shopware-platform-plugin",
+    "license": "MIT",
+    "authors": [
+		{
+		"name": "Wendelken Dienstleistungen",
+		"homepage": "https://wendelken.net"
+		}
+	],
+    "autoload": {
+        "psr-4": {
+            "PlainImport\\": "src/"
+        }
+    },
+    "require": {
+        "shopware/core": "~6.7.0"
+    },
+    "extra": {
+        "shopware-plugin-class": "PlainImport\\PlainImport",
+        "label": {
+            "de-DE": "Plain Import",
+            "en-GB": "Plain Import"
+        },
+        "description": {
+            "de-DE": "Einfacher Datenimport für Shopware 6",
+            "en-GB": "Simple data import for Shopware 6"
+        },
+        "manufacturerLink": {
+            "de-DE": "https://wendelken.net",
+            "en-GB": "https://wendelken.net"
+        },
+        "supportLink": {
+            "de-DE": "https://wendelken.net",
+            "en-GB": "https://wendelken.net"
+        }
+    }
+}
