@@ -12,7 +12,6 @@ Gerade beim Copy & Paste von externen Quellen landen oft überflüssige HTML-Tag
 Erlaubt bleiben dabei nur die wichtigsten HTML-Tags für strukturierte Produkttexte:
 `<p>`, `<strong>`, `<em>`, `<ul>`, `<ol>`, `<li>`, `<a>`, `<br>`
 
----
 
 ### Ihre Vorteile
 
@@ -23,7 +22,6 @@ Erlaubt bleiben dabei nur die wichtigsten HTML-Tags für strukturierte Produktte
 - Erhalt sinnvoller Textstruktur und Formatierungen
 - Verbesserte Darstellung von Listen im Editor
 
----
 
 ### So funktioniert das Plugin
 
@@ -33,7 +31,6 @@ Erlaubt bleiben dabei nur die wichtigsten HTML-Tags für strukturierte Produktte
 4. Anschließend wird der Inhalt automatisch bereinigt und sauber in den Editor eingefügt.
 5. Liegt kein problematisches HTML vor, läuft das normale Einfügen unverändert weiter.
 
----
 
 ### Was bereinigt wird
 
@@ -43,13 +40,11 @@ Erlaubt bleiben dabei nur die wichtigsten HTML-Tags für strukturierte Produktte
 - Links bleiben erhalten; bei `<a>`-Tags werden `href` und `target` übernommen
 - Es bleiben ausschließlich die freigegebenen HTML-Tags erhalten
 
----
 
 ### Zusatznutzen
 
 Zusätzlich stellt das Plugin die Darstellung von Listen im Editor-CSS wieder her. Dadurch werden Aufzählungen und Nummerierungen im Shopware-Editor wieder korrekt angezeigt, obwohl diese Darstellung von Shopware standardmäßig zurückgesetzt wird.
 
----
 
 ### Ideal für
 
@@ -57,12 +52,11 @@ Zusätzlich stellt das Plugin die Darstellung von Listen im Editor-CSS wieder he
 - Agenturen, die für Kunden Inhalte in Shopware pflegen
 - Shopbetreiber, die Wert auf sauberen Quellcode und ein konsistentes Layout legen
 
----
 
-### Lizenz
+## Lizenz
+Dieses Projekt ist unter der MIT-Lizenz lizenziert - siehe [LICENSE](LICENSE) Datei für Details.  
+**Frei zu verwenden, zu modifizieren und zu verteilen** – unter Beibehaltung des Copyright-Hinweises.
 
-Dieses Projekt ist unter der MIT-Lizenz lizenziert – siehe [LICENSE](LICENSE) Datei für Details.
----
 
 ### Links
 
@@ -70,7 +64,6 @@ Dieses Projekt ist unter der MIT-Lizenz lizenziert – siehe [LICENSE](LICENSE) 
 - [Probleme melden](https://github.com/ioso71/sw6-plain-import/issues)
 - [Feature-Wünsche](https://github.com/ioso71/sw6-plain-import/issues)
 
----
 
 ### Die Community unterstützen
 
@@ -81,7 +74,6 @@ Wenn Ihnen dieses Plugin hilft, erwägen Sie:
 - Code oder Dokumentation beitragen
 - Mit anderen Shopware-Entwicklern teilen
 
----
 
 **Mit Herz für die Shopware-Community erstellt**
 
