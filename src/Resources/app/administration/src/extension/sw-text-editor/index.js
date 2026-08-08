@@ -6,6 +6,7 @@ const { Component } = Shopware;
  * - Entfernt <font>, <div>, <span> und andere unerlaubte Tags (Inhalt bleibt erhalten)
  * - h1–h6 werden zu <strong> konvertiert
  * - Erlaubte Tags: <p>, <strong>, <em>, <ul>, <ol>, <li>, <a>, <br>
+ * - Bei <a>: href-Schema wird geprüft (kein javascript:/data:), target="_blank" bekommt rel="noopener noreferrer"
  */
 Component.override('sw-text-editor', {
     mounted() {
@@ -66,6 +67,16 @@ Component.override('sw-text-editor', {
             }
         },
 
+        // Nur http(s)/mailto/tel sowie relative/anker-Links durchlassen (kein javascript:/data: etc.)
+        _isSafeHref(href) {
+            const trimmed = href.trim();
+            if (/^(https?:|mailto:|tel:)/i.test(trimmed)) return true;
+            if (/^(\/|#|\.\/|\.\.\/)/.test(trimmed)) return true;
+            // Kein Schema (reiner relativer Pfad, z.B. "seite.html") ebenfalls erlauben,
+            // sofern kein "wort:"-Präfix vorhanden ist (das wäre ein Schema wie javascript:)
+            return !/^[a-z][a-z0-9+.-]*:/i.test(trimmed);
+        },
+
         _cleanMagentoHtml(html) {
             const ALLOWED = new Set(['p', 'strong', 'em', 'ul', 'ol', 'li', 'a', 'br']);
             const HEADINGS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
@@ -101,12 +112,20 @@ Component.override('sw-text-editor', {
 
                 const el = document.createElement(tag);
 
-                // Bei <a> nur href und target übernehmen
+                // Bei <a> nur href und target übernehmen, href-Schema prüfen (kein javascript:/data: etc.)
                 if (tag === 'a') {
                     const href = node.getAttribute('href');
+                    if (href && this._isSafeHref(href)) {
+                        el.setAttribute('href', href);
+                    }
+
                     const target = node.getAttribute('target');
-                    if (href) el.setAttribute('href', href);
-                    if (target) el.setAttribute('target', target);
+                    if (target) {
+                        el.setAttribute('target', target);
+                        if (target === '_blank') {
+                            el.setAttribute('rel', 'noopener noreferrer');
+                        }
+                    }
                 }
 
                 el.appendChild(frag);

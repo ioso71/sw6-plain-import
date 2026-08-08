@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3
+- **Sicherheitsfix**: `href`-Attribute von eingefügten Links werden jetzt auf ein sicheres Schema geprüft (`http(s)`, `mailto`, `tel`, relative Links) – verhindert `javascript:`-URIs in bereinigten Produkttexten
+- `target="_blank"` bekommt automatisch `rel="noopener noreferrer"` (Schutz vor Tabnabbing)
+
 ## 1.1.2
 - Listenpunkte (`ul`/`ol`/`li`) werden im Editor jetzt korrekt mit Aufzählungszeichen angezeigt
 

@@ -78,7 +78,7 @@ Wenn Ihnen dieses Plugin hilft, erwägen Sie:
 
 **Mit Herz für die Shopware-Community erstellt**
 
-**Version:** 1.1.2  
+**Version:** 1.1.3  
 **Autor:** Wendelken Dienstleistungen  
 **Website:** https://wendelken.net
 
