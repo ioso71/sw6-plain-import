@@ -1,7 +1,7 @@
 {
     "name": "mwendelken/plain-import",
     "version": "1.1.2",
-    "description": "Plain Import - Einfacher Datenimport für Shopware 6",
+    "description": "Plain Import - Bereinigt eingefügte Inhalte im Shopware-Texteditor automatisch beim Einfügen",
     "type": "shopware-platform-plugin",
     "license": "MIT",
     "authors": [
@@ -25,8 +25,8 @@
             "en-GB": "Plain Import"
         },
         "description": {
-            "de-DE": "Einfacher Datenimport für Shopware 6",
-            "en-GB": "Simple data import for Shopware 6"
+            "de-DE": "Bereinigt eingefügte Inhalte im Shopware-Texteditor automatisch beim Einfügen",
+            "en-GB": "Automatically cleans up pasted content in the Shopware text editor"
         },
         "manufacturerLink": {
             "de-DE": "https://wendelken.net",
