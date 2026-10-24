@@ -57,5 +57,22 @@ check(
 $plain = '<p>Ümläut &amp; "Zitat"</p>' . "\n" . '<p>Zweiter   Absatz</p>';
 check('testReturnsInputUnchangedWithoutStyles', $plain, $stripper->strip($plain));
 
+// --- CmsSlotConfigStyleStripper ---
+require_once __DIR__ . '/../src/Service/CmsSlotConfigStyleStripper.php';
+
+use PlainImport\Service\CmsSlotConfigStyleStripper;
+
+$slotStripper = new CmsSlotConfigStyleStripper($stripper);
+
+$config = ['content' => ['source' => 'static', 'value' => '<p style="color:red">A</p>'], 'verticalAlign' => ['source' => 'static', 'value' => null]];
+$result = $slotStripper->strip($config);
+check('testStripsStyleInTextElementContent', '<p>A</p>', (string) $result['content']['value']);
+check('testLeavesOtherKeysUntouched', json_encode($config['verticalAlign'], JSON_THROW_ON_ERROR), json_encode($result['verticalAlign'], JSON_THROW_ON_ERROR));
+
+$clean = ['content' => ['source' => 'static', 'value' => '<p>A</p>'], 'sliderItems' => ['source' => 'static', 'value' => [['url' => 'x', 'style' => 'keep']]]];
+check('testUnchangedConfigIsEqual', json_encode($clean, JSON_THROW_ON_ERROR), json_encode($slotStripper->strip($clean), JSON_THROW_ON_ERROR));
+check('testDetectsChange', '1', $slotStripper->changes($config) ? '1' : '0');
+check('testDetectsNoChange', '0', $slotStripper->changes($clean) ? '1' : '0');
+
 echo "\n{$total} Tests, {$failures} Fehler\n";
 exit($failures > 0 ? 1 : 0);
