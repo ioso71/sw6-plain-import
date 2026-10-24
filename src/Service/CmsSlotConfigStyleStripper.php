@@ -30,6 +30,25 @@ class CmsSlotConfigStyleStripper
     }
 
     /**
+     * Für die Overrides in category/product slot_config: Schlüssel ist die Slot-ID.
+     *
+     * @param array<string, mixed>        $map
+     * @param callable(string): bool      $isTextSlot
+     *
+     * @return array<string, mixed>
+     */
+    public function stripMap(array $map, callable $isTextSlot): array
+    {
+        foreach ($map as $slotId => $config) {
+            if (\is_array($config) && $isTextSlot((string) $slotId)) {
+                $map[$slotId] = $this->strip($config);
+            }
+        }
+
+        return $map;
+    }
+
+    /**
      * @param array<string, mixed> $config
      */
     public function changes(array $config): bool
