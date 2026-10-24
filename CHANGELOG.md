@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+- Toolbar des `sw-text-editor` ohne Buttons für Farbe, Hintergrundfarbe, Schriftart und Schriftgröße
+- Stilangaben (`style`, Word-Klassen `mso`, `font`, `o:p`) werden in Texten von CMS-Elementen (Erlebniswelten) nach dem Speichern serverseitig entfernt (Subscriber auf `cms_slot_translation.written`)
+- Neue Klassen `HtmlStyleStripper` und `CmsSlotConfigStyleStripper`, Tests mit `php tests/run.php` und `node tests/restrict-toolbar.test.mjs`
+
 ## 1.1.3
 - **Sicherheitsfix**: `href`-Attribute von eingefügten Links werden jetzt auf ein sicheres Schema geprüft (`http(s)`, `mailto`, `tel`, relative Links) – verhindert `javascript:`-URIs in bereinigten Produkttexten
 - `target="_blank"` bekommt automatisch `rel="noopener noreferrer"` (Schutz vor Tabnabbing)

@@ -41,6 +41,11 @@ Erlaubt bleiben dabei nur die wichtigsten HTML-Tags für strukturierte Produktte
 - Es bleiben ausschließlich die freigegebenen HTML-Tags erhalten
 
 
+### Zusätzliche Einschränkungen (ab 1.2.0)
+
+- Die Toolbar des Texteditors enthält keine Auswahl für Farbe, Schriftart und Schriftgröße mehr
+- In Texten von Erlebniswelten-Elementen werden `style`-Angaben, Word-Klassen und `font`-Tags nach dem Speichern automatisch entfernt
+
 ### Zusatznutzen
 
 Zusätzlich stellt das Plugin die Darstellung von Listen im Editor-CSS wieder her. Dadurch werden Aufzählungen und Nummerierungen im Shopware-Editor wieder korrekt angezeigt, obwohl diese Darstellung von Shopware standardmäßig zurückgesetzt wird.
@@ -78,7 +83,7 @@ Wenn Ihnen dieses Plugin hilft, erwägen Sie:
 
 **Mit Herz für die Shopware-Community erstellt**
 
-**Version:** 1.1.3  
+**Version:** 1.2.0  
 **Autor:** Wendelken Dienstleistungen  
 **Website:** https://wendelken.net
 

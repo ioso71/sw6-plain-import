@@ -1,3 +1,5 @@
+import { removeBlockedButtons } from './restrict-toolbar';
+
 const { Component } = Shopware;
 
 /**
@@ -7,8 +9,14 @@ const { Component } = Shopware;
  * - h1–h6 werden zu <strong> konvertiert
  * - Erlaubte Tags: <p>, <strong>, <em>, <ul>, <ol>, <li>, <a>, <br>
  * - Bei <a>: href-Schema wird geprüft (kein javascript:/data:), target="_blank" bekommt rel="noopener noreferrer"
+ *
+ * Zusätzlich: Die Toolbar enthält keine Buttons für Farbe, Schriftart und Schriftgröße (restrict-toolbar.js).
  */
 Component.override('sw-text-editor', {
+    created() {
+        removeBlockedButtons(this.buttonConfig);
+    },
+
     mounted() {
         // Liststyles im Editor wiederherstellen (werden vom Admin-CSS zurückgesetzt)
         if (!document.getElementById('plain-import-editor-styles')) {
