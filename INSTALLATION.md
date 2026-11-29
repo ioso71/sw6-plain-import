@@ -8,8 +8,6 @@
 ## Deployment
 
 - Dateien auf den Server in das Verzeichnis /pfad/zu/ihrem/shopware/custom/plugins synchronisieren
-- 
-
 ## Erstinstallation
 
 ```bash

@@ -1,88 +1,60 @@
 # Plain Import
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Shopware Version](https://img.shields.io/badge/Shopware-6.7%2B-blue.svg)](https://www.shopware.com/)
+[![Lizenz: MIT](https://img.shields.io/github/license/ioso71/sw6-plain-import?style=flat-square)](https://github.com/ioso71/sw6-plain-import/blob/main/LICENSE)
+[![Letztes Release](https://img.shields.io/github/v/release/ioso71/sw6-plain-import?style=flat-square)](https://github.com/ioso71/sw6-plain-import/releases)
+[![Shopware 6.7+](https://img.shields.io/badge/Shopware-6.7%2B-189EFF?style=flat-square&logo=shopware&logoColor=white)](https://www.shopware.com/)
+![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)
+[![Sterne](https://img.shields.io/github/stars/ioso71/sw6-plain-import?style=flat-square)](https://github.com/ioso71/sw6-plain-import/stargazers)
 
-### Saubere Produkttexte per Copy & Paste
+**Saubere Produkttexte per Copy & Paste.** Das Plugin bereinigt eingefügten Text im Shopware-Editor direkt beim Einfügen und entfernt Styles, Klassen und Fremd-HTML aus alten Shops, Webseiten und Office-Dokumenten.
 
-Mit diesem Plugin bereinigen Sie eingefügte Inhalte im Shopware-Texteditor automatisch direkt beim Einfügen. So verhindern Sie, dass unerwünschte Formatierungen aus alten Shopsystemen, Webseiten oder Office-Anwendungen das Layout Ihrer Produktbeschreibungen beschädigen.
+## So funktioniert es
 
-Gerade beim Copy & Paste von externen Quellen landen oft überflüssige HTML-Tags, Inline-Styles oder fremde CSS-Klassen im Editor. Das Plugin fängt diesen Einfügevorgang automatisch ab, erkennt problematisches beziehungsweise „dirty" HTML und fügt den Inhalt in bereinigter Form wieder ein. Sauber, einheitlich und ohne zusätzlichen Aufwand.
+1. Sie kopieren Text aus einem alten Shop, einer Webseite oder einem Office-Dokument.
+2. Beim Einfügen in den Editor prüft das Plugin, ob "dirty" HTML dabei ist.
+3. Wenn ja, wird der Inhalt bereinigt eingefügt. Sonst läuft das normale Einfügen unverändert weiter.
 
-Erlaubt bleiben dabei nur die wichtigsten HTML-Tags für strukturierte Produkttexte:
-`<p>`, `<strong>`, `<em>`, `<ul>`, `<ol>`, `<li>`, `<a>`, `<br>`
+## Was bereinigt wird
 
+- `style` und `class` werden entfernt
+- `<font>`, `<div>`, `<span>` und andere Tags verschwinden, der Text bleibt
+- Überschriften `<h1>` bis `<h6>` werden zu `<strong>`
+- Links bleiben mit `href` und `target`
+- Erlaubt bleiben nur `<p>`, `<strong>`, `<em>`, `<ul>`, `<ol>`, `<li>`, `<a>`, `<br>`
 
-### Ihre Vorteile
+Zusätzlich stellt das Plugin die Darstellung von Listen im Editor wieder her, die Shopware standardmäßig zurücksetzt.
 
-- Automatische Bereinigung direkt beim Einfügen in den Shopware-Editor
-- Kein manuelles Nachbearbeiten in externen Online-Editoren notwendig
-- Schutz vor unerwünschten Styles, Klassen und Fremdformatierungen
-- Einheitliche und saubere Produktbeschreibungen
-- Erhalt sinnvoller Textstruktur und Formatierungen
-- Verbesserte Darstellung von Listen im Editor
+## Installation
 
+Voraussetzung: Shopware 6.7+ und SSH-Zugang zum Server.
 
-### So funktioniert das Plugin
+```bash
+cd /pfad/zu/ihrem/shopware
+bin/console plugin:refresh
+bin/console plugin:install --activate PlainImport
+bin/build-administration.sh
+bin/console cache:clear
+```
 
-1. Ein Nutzer kopiert einen Text aus einem alten Shopsystem, einer Webseite oder einer anderen Quelle.
-2. Beim Einfügen in den Produktbeschreibungs-Editor prüft das Plugin den Inhalt auf unerwünschtes HTML.
-3. Wird „dirty" HTML erkannt, wird der ursprüngliche Paste-Vorgang abgefangen.
-4. Anschließend wird der Inhalt automatisch bereinigt und sauber in den Editor eingefügt.
-5. Liegt kein problematisches HTML vor, läuft das normale Einfügen unverändert weiter.
+Details und Update: [INSTALLATION.md](INSTALLATION.md)
 
-
-### Was bereinigt wird
-
-- `style="..."` und `class="..."` werden entfernt
-- Tags wie `<font>`, `<div>`, `<span>` und andere nicht erlaubte Elemente werden entfernt, der Textinhalt bleibt jedoch erhalten
-- Überschriften von `<h1>` bis `<h6>` werden in `<strong>` umgewandelt
-- Links bleiben erhalten; bei `<a>`-Tags werden `href` und `target` übernommen
-- Es bleiben ausschließlich die freigegebenen HTML-Tags erhalten
-
-
-### Zusatznutzen
-
-Zusätzlich stellt das Plugin die Darstellung von Listen im Editor-CSS wieder her. Dadurch werden Aufzählungen und Nummerierungen im Shopware-Editor wieder korrekt angezeigt, obwohl diese Darstellung von Shopware standardmäßig zurückgesetzt wird.
-
-
-### Ideal für
+## Ideal für
 
 - Händler mit vielen importierten oder kopierten Produkttexten
-- Agenturen, die für Kunden Inhalte in Shopware pflegen
-- Shopbetreiber, die Wert auf sauberen Quellcode und ein konsistentes Layout legen
-
+- Agenturen, die für Kunden Inhalte pflegen
+- Shops, die Wert auf sauberen Quellcode legen
 
 ## Lizenz
 
-Dieses Projekt ist unter der MIT-Lizenz lizenziert - siehe [LICENSE](LICENSE) Datei für Details.  
-**Frei zu verwenden, zu modifizieren und zu verteilen** – unter Beibehaltung des Copyright-Hinweises.
+MIT-Lizenz, siehe [LICENSE](LICENSE). Frei zu verwenden, zu modifizieren und zu verteilen, unter Beibehaltung des Copyright-Hinweises.
 
+Änderungen: [Changelog](CHANGELOG.md) · Weitere Projekte: [wendelken.net/projekte](https://wendelken.net/projekte/)
 
-### Links
+---
 
-- [GitHub Repository](https://github.com/ioso71/sw6-plain-import)
-- [Probleme melden](https://github.com/ioso71/sw6-plain-import/issues)
-- [Feature-Wünsche](https://github.com/ioso71/sw6-plain-import/issues)
+Mit Herz für die Shopware-Community erstellt von [Wendelken Dienstleistungen](https://wendelken.net). Wenn Ihnen das Plugin hilft: Stern vergeben ⭐, Fehler melden oder Verbesserungen vorschlagen.
 
-
-### Die Community unterstützen
-
-Wenn Ihnen dieses Plugin hilft, erwägen Sie:
-
-- Dieses Repository mit einem Stern versehen ⭐
-- Bugs melden oder Verbesserungen vorschlagen
-- Code oder Dokumentation beitragen
-- Mit anderen Shopware-Entwicklern teilen
-
-
-**Mit Herz für die Shopware-Community erstellt**
-
-**Version:** 1.1.3  
-**Autor:** Wendelken Dienstleistungen  
-**Website:** https://wendelken.net
-
-Hat dir das Plugin Zeit gespart oder graue Haare verhindert?  
+Hat dir das Plugin Zeit gespart oder graue Haare verhindert?
 Dann sag einfach „Danke" mit einem Kaffee ☕ 😄
 
 <a href="https://www.buymeacoffee.com/mwendelken" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/default-orange.png" alt="Buy Me A Coffee" height="41" width="174"></a>
