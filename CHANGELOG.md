@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.1
+- Composer-Paketname von `mwendelken/plain-import` zu `wendelken/plain-import` geändert (einheitlich mit den anderen Plugins). Bestehende Installationen per `composer require wendelken/plain-import` neu einbinden und das alte Paket entfernen; die Plugin-Klasse und der Plugin-Name `PlainImport` bleiben gleich.
+
 ## 1.3.0
 - Stilangaben werden nach dem Speichern serverseitig entfernt aus: Texten von CMS-Textelementen (nur Elementtyp `text`), Produkt- und Kategoriebeschreibungen sowie Text-Overrides in `slot_config` von Produkten und Kategorien. Der Shopware-Kern lässt `style`, `font` und `class` bei Beschreibungen durch.
 - `HtmlStyleStripper` arbeitet jetzt regelbasiert statt mit DOM (keine Umkodierung von `href` mit `{{ ... }}` oder Umlauten, unabhängig von der libxml-Version). Entfernt: `style` (außer `text-align`), `class`, `bgcolor`, `color`, `face`, `size`, `width`/`height` an Tabellen, `font`, `span`, `o:p` (Inhalt bleibt), `style`- und `script`-Blöcke, Kommentare. `div` wird zum Zeilenumbruch.
